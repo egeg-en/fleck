@@ -34,7 +34,7 @@ Just double-click `Fleck.exe` and a translucent floating crystal snowflake appea
 ## Key Features
 
 - **True System Sound Capturer (WASAPI Loopback):** Records any internal PC sound playing on your speakers or headphones (browser, YouTube, Spotify, games, DAWs) with zero virtual audio drivers.
-- **Single Portable 2 MB `.exe`:** Targets `.NET Framework 4.8` (pre-installed on Windows 10 1903+ and Windows 11) with `NAudio.Wasapi` embedded directly inside — zero DLLs, zero installer.
+- **Single Portable 1.7 MB `.exe` (Zero Dependencies):** Targets `.NET Framework 4.8` (pre-installed on Windows 10 1903+ and Windows 11) using pure native Windows Core Audio COM — zero third-party DLLs, zero embedded payloads, zero installer.
 - **Instant Drag-and-Drop Workflow:** Grab short samples, vocals, or sound effects in seconds without hunting through file dialogs.
 - **Smooth High-Refresh UI:** Adaptive VSync animation (60Hz–240Hz), gentle blue ↔ emerald screen-edge recording aura, `Always on top` toggle (remembered automatically), and single-instance protection.
 - **100% Free & Open Source (MIT):** Lightweight native C# — no Electron, no ads, no accounts.
@@ -50,7 +50,7 @@ Just double-click `Fleck.exe` and a translucent floating crystal snowflake appea
 Fleck is completely open-source so anyone can inspect every line before running it:
 
 - **Zero network requests** — 100% offline; no analytics, telemetry, tracking, or background updates.
-- **Zero screen capture / keylogging APIs** — captures system playback audio via Windows WASAPI loopback (`NAudio.Wasapi`) only while you actively record.
+- **Zero screen capture / keylogging / dynamic loader APIs** — captures system playback audio via native Windows WASAPI loopback only while you actively record; zero embedded DLLs or `Assembly.Load`.
 - **Local files only** — recordings are saved in a `recordings/` folder next to `Fleck.exe`, and your `Always on top` setting is saved in `%LOCALAPPDATA%\Fleck\settings.json`.
 - **Transparent Cloud Builds:** Official releases are compiled directly from this public source code via [GitHub Actions](.github/workflows/build.yml) with `SHA256SUMS.txt`.
 
@@ -89,8 +89,9 @@ Every capture is saved as a timestamped lossless `.wav` inside a `recordings/` f
 
 | File | Purpose |
 | --- | --- |
-| `Program.cs` | Single-instance `Mutex` guard & embedded `NAudio` assembly loader |
-| `Form1.cs` | Floating per-pixel-alpha snowflake UI, WASAPI loopback system audio recorder, drag-and-drop file card |
+| `Program.cs` | Single-instance `Mutex` guard & startup entry point |
+| `WasapiRecorder.cs` | Pure native Windows Core Audio (`WASAPI` loopback) lossless WAV recorder (zero external DLLs) |
+| `Form1.cs` | Floating per-pixel-alpha snowflake UI, drag-and-drop Liquid Glass file card |
 | `AuraOverlay.cs` | Dedicated STA-thread click-through screen-edge glow & minimal snowfall during recording |
 | `MenuTheme.cs` | Minimal right-click context menu theme |
 | `Native.cs` | Win32 `UpdateLayeredWindow`, `DwmFlush` VSync, and single-instance focus helpers |

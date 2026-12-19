@@ -1,5 +1,3 @@
-using System.Reflection;
-
 namespace Fleck;
 
 static class Program
@@ -17,24 +15,6 @@ static class Program
                 Native.PostMessage(Native.HWND_BROADCAST, ShowExistingMessage, IntPtr.Zero, IntPtr.Zero);
             return;
         }
-
-        // Gömülü NAudio DLL'lerini tek Fleck.exe içinden doğrudan belleğe yükle (diskte ekstra dosya yok!)
-        AppDomain.CurrentDomain.AssemblyResolve += (s, args) =>
-        {
-            string shortName = new AssemblyName(args.Name).Name + ".dll";
-            string resName = "Fleck.Libs." + shortName;
-            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resName);
-            if (stream == null) return null;
-            byte[] data = new byte[stream.Length];
-            int read = 0;
-            while (read < data.Length)
-            {
-                int n = stream.Read(data, read, data.Length - read);
-                if (n <= 0) break;
-                read += n;
-            }
-            return Assembly.Load(data);
-        };
 
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
         Application.ThreadException += (s, e) => LogCrash(e.Exception);

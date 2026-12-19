@@ -4,8 +4,6 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using NAudio.CoreAudioApi;
-using NAudio.Wave;
 
 namespace Fleck;
 
@@ -22,8 +20,7 @@ public partial class Form1 : Form
 
     // --- Kayıt ---
     private readonly object recordLock = new();
-    private WasapiLoopbackCapture? capture;
-    private WaveFileWriter? writer;
+    private WasapiLoopbackRecorder? recorder;
     private bool isRecording;
     private string lastFilePath = "";
     private bool hasFile;
@@ -1758,73 +1755,66 @@ public partial class Form1 : Form
 
     private void StartRecording()
     {
-        if (isRecording || capture != null) return;
+        if (isRecording || recorder != null) return;
 
         string recFolder = Path.Combine(AppContext.BaseDirectory, "recordings");
         Directory.CreateDirectory(recFolder);
         string path = Path.Combine(recFolder, $"record_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.wav");
 
-        WasapiLoopbackCapture? cap = null;
-        WaveFileWriter? wr = null;
+        WasapiLoopbackRecorder? rec = null;
         try
         {
-            var enumerator = new MMDeviceEnumerator();
-            var device = enumerator.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
+            rec = new WasapiLoopbackRecorder(path);
+            var thisRec = rec;
 
-            cap = new WasapiLoopbackCapture(device);
-            wr = new WaveFileWriter(path, cap.WaveFormat);
-
-            var thisCap = cap;
-            var thisWriter = wr;
-
-            cap.DataAvailable += (s, e) =>
+            rec.RecordingStopped += err =>
             {
-                lock (recordLock)
+                void Finish()
                 {
-                    if (isRecording && writer == thisWriter)
-                        thisWriter.Write(e.Buffer, 0, e.BytesRecorded);
+                    lock (recordLock)
+                    {
+                        if (recorder == thisRec) recorder = null;
+                        isRecording = false;
+                    }
+                    thisRec.Dispose();
+
+                    if (IsDisposed) return;
+
+                    if (err != null)
+                        MessageBox.Show("Recording error: " + err.Message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                    if (File.Exists(path))
+                    {
+                        lastFilePath = path;
+                        hasFile = true;
+                        iconProgress = 0f;
+                        // Kar tanesi henüz durmadıysa durduğu an pırtlayacak; zaten durduysa hemen pırtlasın
+                        iconTarget = (!isRecording && !stopping) ? 1f : 0f;
+                    }
                 }
-            };
 
-            cap.RecordingStopped += (s, e) =>
-            {
-                lock (recordLock)
+                if (IsHandleCreated && !IsDisposed)
                 {
-                    thisWriter.Dispose();
-                    if (writer == thisWriter) writer = null;
+                    try { BeginInvoke(new Action(Finish)); }
+                    catch { thisRec.Dispose(); }
                 }
-                thisCap.Dispose();
-                if (capture == thisCap) capture = null;
-
-                if (IsDisposed) return;
-
-                if (e.Exception != null)
-                    MessageBox.Show("Recording error: " + e.Exception.Message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                if (File.Exists(path))
+                else
                 {
-                    lastFilePath = path;
-                    hasFile = true;
-                    iconProgress = 0f;
-                    // Kar tanesi henüz durmadıysa durduğu an pırtlayacak; zaten durduysa hemen pırtlasın
-                    iconTarget = (!isRecording && !stopping) ? 1f : 0f;
+                    thisRec.Dispose();
                 }
             };
 
             lock (recordLock)
             {
-                capture = cap;
-                writer = wr;
+                recorder = rec;
                 isRecording = true;
             }
-            cap.StartRecording();
+            rec.Start();
         }
         catch (Exception ex)
         {
-            lock (recordLock) { isRecording = false; writer = null; }
-            capture = null;
-            wr?.Dispose();
-            cap?.Dispose();
+            lock (recordLock) { isRecording = false; recorder = null; }
+            rec?.Dispose();
             try { if (File.Exists(path)) File.Delete(path); } catch { }
             MessageBox.Show("Could not start recording: " + ex.Message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
@@ -1847,7 +1837,7 @@ public partial class Form1 : Form
         if (!isRecording) return;
 
         lock (recordLock) { isRecording = false; }
-        capture?.StopRecording();
+        recorder?.Stop();
         BeginSmoothStop();
 
         var scr = Screen.FromControl(this);
@@ -1860,18 +1850,17 @@ public partial class Form1 : Form
         animWake.Set();
         vsyncThread.Join(50);
 
-        var cap = capture;
+        WasapiLoopbackRecorder? rec;
         lock (recordLock)
         {
             isRecording = false;
-            writer?.Dispose();
-            writer = null;
+            rec = recorder;
+            recorder = null;
         }
-        if (cap != null)
+        if (rec != null)
         {
-            try { cap.StopRecording(); } catch { }
-            try { cap.Dispose(); } catch { }
-            capture = null;
+            try { rec.Stop(); } catch { }
+            try { rec.Dispose(); } catch { }
         }
         auraOverlay.Dispose();
         foreach (var rig in blendedRigs) rig.Dispose();
