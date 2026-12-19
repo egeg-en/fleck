@@ -6,7 +6,16 @@
 
 <p align="center">
   <strong>Click. Record. Drop.</strong><br />
-  Ultra-minimal <strong>2 MB</strong> floating <strong>system audio recorder</strong>, <strong>system sound recorder</strong>, and <strong>desktop audio capturer</strong> for Windows 10 &amp; 11.
+  Ultra-minimal <strong>1.4 MB</strong> floating <strong>system audio recorder</strong>, <strong>system sound recorder</strong>, and <strong>desktop audio capturer</strong> for Windows 10 &amp; 11.
+</p>
+
+<p align="center">
+  <a href="https://www.virustotal.com/gui/file/770669e6289564e22f16cc55a10851ff32d32d02b13070987b53bd24ec8010dd">
+    <img src="https://img.shields.io/badge/VirusTotal-0%2F66%20Clean-22c55e?style=flat-square" alt="VirusTotal 0/66 Clean" />
+  </a>
+  <img src="https://img.shields.io/badge/Windows-10%20%26%2011%20(x64)-0078D6?style=flat-square" alt="Windows 10 and 11 x64" />
+  <img src="https://img.shields.io/badge/Portable-1.44%20MB%20(.zip%200.61%20MB)-38bdf8?style=flat-square" alt="Portable 1.44 MB" />
+  <img src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" alt="MIT License" />
 </p>
 
 <p align="center">
@@ -34,7 +43,7 @@ Just double-click `Fleck.exe` and a translucent floating crystal snowflake appea
 ## Key Features
 
 - **True System Sound Capturer (WASAPI Loopback):** Records any internal PC sound playing on your speakers or headphones (browser, YouTube, Spotify, games, DAWs) with zero virtual audio drivers.
-- **Single Portable 1.7 MB `.exe` (Zero Dependencies):** Targets `.NET Framework 4.8` (pre-installed on Windows 10 1903+ and Windows 11) using pure native Windows Core Audio COM — zero third-party DLLs, zero embedded payloads, zero installer.
+- **Single Portable 1.44 MB `.exe` (0.61 MB `.zip`, Zero Dependencies):** Targets `.NET Framework 4.8` (pre-installed on Windows 10 1903+ and Windows 11) using pure native Windows Core Audio COM — zero third-party DLLs, zero embedded payloads, zero installer.
 - **Instant Drag-and-Drop Workflow:** Grab short samples, vocals, or sound effects in seconds without hunting through file dialogs.
 - **Smooth High-Refresh UI:** Adaptive VSync animation (60Hz–240Hz), gentle blue ↔ emerald screen-edge recording aura, `Always on top` toggle (remembered automatically), and single-instance protection.
 - **100% Free & Open Source (MIT):** Lightweight native C# — no Electron, no ads, no accounts.
@@ -52,7 +61,7 @@ Fleck is completely open-source so anyone can inspect every line before running 
 - **Zero network requests** — 100% offline; no analytics, telemetry, tracking, or background updates.
 - **Zero screen capture / keylogging / dynamic loader APIs** — captures system playback audio via native Windows WASAPI loopback only while you actively record; zero embedded DLLs or `Assembly.Load`.
 - **Local files only** — recordings are saved in a `recordings/` folder next to `Fleck.exe`, and your `Always on top` setting is saved in `%LOCALAPPDATA%\Fleck\settings.json`.
-- **Transparent Cloud Builds:** Official releases are compiled directly from this public source code via [GitHub Actions](.github/workflows/build.yml) with `SHA256SUMS.txt`.
+- **Transparent Cloud Builds & Verified Clean:** Official releases are compiled directly from this public source code via [GitHub Actions](.github/workflows/build.yml) with `SHA256SUMS.txt` — [VirusTotal v1.0.2 report: **0 / 66 security vendors flagged**](https://www.virustotal.com/gui/file/770669e6289564e22f16cc55a10851ff32d32d02b13070987b53bd24ec8010dd).
 
 ### Why does Windows SmartScreen show a warning on first launch?
 
