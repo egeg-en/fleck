@@ -10,6 +10,8 @@
 </p>
 
 <p align="center">
+  <a href="https://egeg-en.github.io/fleck/"><strong>🌐 Official Website</strong></a>
+  &nbsp;·&nbsp;
   <a href="https://github.com/egeg-en/fleck/releases/latest"><strong>⬇ Download Latest Release (Windows 10 &amp; 11)</strong></a>
   &nbsp;·&nbsp;
   <a href="#build-from-source">Build from Source</a>
