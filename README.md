@@ -97,6 +97,14 @@ Every capture is saved as a timestamped lossless `.wav` inside a `recordings/` f
 | `Compat.cs` | Small `MathF` / `Clamp` helpers for `.NET Framework 4.8` |
 | `website/` | Static landing page for Fleck |
 
+## Support Fleck
+
+Fleck is 100% free and open source. If it saves you time while producing, editing, or clipping audio, you can support future updates (macOS, Android/iOS, and code-signing):
+
+<a href="https://buymeacoffee.com/r0bast" target="_blank">
+  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-blue.png" alt="Buy Me A Coffee" height="42" />
+</a>
+
 ## License
 
 [MIT](LICENSE)
