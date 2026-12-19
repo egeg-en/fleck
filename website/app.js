@@ -1,6 +1,6 @@
 (() => {
   // İleride Buy Me a Coffee / Gumroad / Shopier linkini buraya yapıştırman yeterli:
-  const COFFEE_URL = "";
+  const COFFEE_URL = "https://buymeacoffee.com/r0bast";
 
   // ===================== EN / TR =====================
   const i18n = {

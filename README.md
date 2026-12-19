@@ -14,7 +14,7 @@
   &nbsp;·&nbsp;
   <a href="https://github.com/egeg-en/fleck/releases/latest"><strong>⬇ Download Latest Release (Windows 10 &amp; 11)</strong></a>
   &nbsp;·&nbsp;
-  <a href="#build-from-source">Build from Source</a>
+  <a href="https://buymeacoffee.com/r0bast"><strong>☕ Buy me a coffee</strong></a>
   &nbsp;·&nbsp;
   <a href="#privacy--security">Privacy &amp; Security</a>
 </p>
