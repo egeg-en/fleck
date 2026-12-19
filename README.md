@@ -1,43 +1,62 @@
 <p align="center">
-  <img src="fleck.png" alt="Fleck" width="140" />
+  <img src="fleck.png" alt="Fleck — Free Windows System Audio Recorder and Sound Capturer" width="140" />
 </p>
 
-<h1 align="center">Fleck</h1>
+<h1 align="center">Fleck — System Audio Recorder &amp; Sound Capturer for Windows</h1>
 
 <p align="center">
   <strong>Click. Record. Drop.</strong><br />
-  Ultra-minimal floating system sound recorder for Windows.
+  Ultra-minimal <strong>2 MB</strong> floating <strong>system audio recorder</strong>, <strong>system sound recorder</strong>, and <strong>desktop audio capturer</strong> for Windows 10 &amp; 11.
 </p>
 
 <p align="center">
-  <a href="https://github.com/egeg-en/fleck/releases/latest"><strong>Download Latest Release (Windows 10 &amp; 11)</strong></a>
+  <a href="https://github.com/egeg-en/fleck/releases/latest"><strong>⬇ Download Latest Release (Windows 10 &amp; 11)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#build-from-source">Build from Source</a>
+  &nbsp;·&nbsp;
+  <a href="#privacy--security">Privacy &amp; Security</a>
 </p>
 
 ---
 
 ## What is Fleck?
 
-Fleck is a tiny, single-file (**~2 MB**) floating crystal snowflake for Windows 10 & 11 that records whatever audio is playing on your PC — no setup, no installer, no menus getting in your way.
+**Fleck** is a tiny, portable, open-source **Windows system audio recorder** and **internal sound capturer** designed for instant sampling — no Audacity windows, no OBS setup, no virtual audio cables, and no installer.
 
-- **Click** Fleck to start recording lossless system audio (WASAPI loopback `.wav`).
-- **Click again** to stop — a translucent Liquid Glass file card drops smoothly underneath.
-- **Drag & drop** the file card straight into Discord, FL Studio, Ableton, Premiere, WhatsApp, or any folder.
-- **Single-file portable `.exe`**: targets `.NET Framework 4.8` (built into Windows 10 1903+ and Windows 11) with `NAudio.Wasapi` embedded inside — just double-click and run.
-- **Single-instance**: launching Fleck again focuses your already-open snowflake instead of spawning duplicates.
+Just double-click `Fleck.exe` and a translucent floating crystal snowflake appears on your desktop:
+
+- **Click** Fleck → starts capturing lossless **Windows system audio** (native WASAPI loopback `.wav`).
+- **Click again** → stops cleanly and drops a translucent Liquid Glass file card right underneath.
+- **Drag & drop** the audio file directly into **FL Studio, Ableton Live, Premiere Pro, DaVinci Resolve, Discord, WhatsApp**, or any folder.
+
+## Key Features
+
+- **True System Sound Capturer (WASAPI Loopback):** Records any internal PC sound playing on your speakers or headphones (browser, YouTube, Spotify, games, DAWs) with zero virtual audio drivers.
+- **Single Portable 2 MB `.exe`:** Targets `.NET Framework 4.8` (pre-installed on Windows 10 1903+ and Windows 11) with `NAudio.Wasapi` embedded directly inside — zero DLLs, zero installer.
+- **Instant Drag-and-Drop Workflow:** Grab short samples, vocals, or sound effects in seconds without hunting through file dialogs.
+- **Smooth High-Refresh UI:** Adaptive VSync animation (60Hz–240Hz), gentle blue ↔ emerald screen-edge recording aura, `Always on top` toggle (remembered automatically), and single-instance protection.
+- **100% Free & Open Source (MIT):** Lightweight native C# — no Electron, no ads, no accounts.
+
+## Who is Fleck for?
+
+- **Music Producers & Beatmakers:** Fast desktop audio capturer for grabbing quick samples straight into FL Studio, Ableton, or MPC Beats.
+- **Video Editors & Content Creators:** Capture sound effects and voice clips into Premiere Pro, CapCut, or DaVinci Resolve in two clicks.
+- **Gamers & Discord Users:** Clip hilarious audio moments and drop the `.wav` straight into chat.
 
 ## Privacy & Security
 
-Fleck is 100% open-source so anyone can audit every line before running it:
+Fleck is completely open-source so anyone can inspect every line before running it:
 
-- **Zero network access** — completely offline; no analytics, telemetry, ads, or update pings.
-- **Zero screen capture / keylogging APIs** — only captures system audio playback via Windows WASAPI loopback (`NAudio.Wasapi`) when you explicitly click Fleck.
-- **Local storage only** — recordings are saved in a `recordings/` folder next to `Fleck.exe`, and your `Always on top` preference is stored in `%LOCALAPPDATA%\Fleck\settings.json`.
+- **Zero network requests** — 100% offline; no analytics, telemetry, tracking, or background updates.
+- **Zero screen capture / keylogging APIs** — captures system playback audio via Windows WASAPI loopback (`NAudio.Wasapi`) only while you actively record.
+- **Local files only** — recordings are saved in a `recordings/` folder next to `Fleck.exe`, and your `Always on top` setting is saved in `%LOCALAPPDATA%\Fleck\settings.json`.
+- **Transparent Cloud Builds:** Official releases are compiled directly from this public source code via [GitHub Actions](.github/workflows/build.yml) with `SHA256SUMS.txt`.
 
 ### Why does Windows SmartScreen show a warning on first launch?
 
-Fleck is a free indie open-source tool and is not signed with a paid commercial code-signing certificate. Because of that, Windows Defender SmartScreen displays *"Windows protected your PC"* on new downloads.
+Fleck is a free independent open-source app and does not use a paid commercial code-signing certificate, so Windows Defender SmartScreen displays *"Windows protected your PC"* on fresh downloads.
 
-You can either click **More info → Run anyway**, or build `Fleck.exe` directly from this source code yourself in seconds.
+Click **More info → Run anyway**, or compile `Fleck.exe` yourself from source in 2 seconds below.
 
 ## Build from Source
 
@@ -53,15 +72,26 @@ The standalone single-file executable is generated at:
 bin\Release\net48\Fleck.exe
 ```
 
+## FAQ
+
+**Does Fleck record internal Windows audio without Stereo Mix or VB-Cable?**  
+Yes. Fleck uses Windows' built-in WASAPI loopback API, so it works out of the box on virtually any Windows 10 or 11 audio device with no extra drivers.
+
+**Does Fleck work on both Windows 10 and Windows 11?**  
+Yes. It targets `.NET Framework 4.8`, which ships built into Windows 10 (1903+) and all versions of Windows 11.
+
+**Where are recorded WAV files saved?**  
+Every capture is saved as a timestamped lossless `.wav` inside a `recordings/` folder next to `Fleck.exe` (and you can drag the latest clip directly from the floating Liquid Glass file card).
+
 ## Project Structure
 
 | File | Purpose |
 | --- | --- |
 | `Program.cs` | Single-instance `Mutex` guard & embedded `NAudio` assembly loader |
-| `Form1.cs` | Floating per-pixel-alpha snowflake UI, WASAPI loopback recording, drag-and-drop file card |
+| `Form1.cs` | Floating per-pixel-alpha snowflake UI, WASAPI loopback system audio recorder, drag-and-drop file card |
 | `AuraOverlay.cs` | Dedicated STA-thread click-through screen-edge glow & minimal snowfall during recording |
 | `MenuTheme.cs` | Minimal right-click context menu theme |
-| `Native.cs` | Win32 `UpdateLayeredWindow`, `DwmFlush` VSync, and single-instance wake helpers |
+| `Native.cs` | Win32 `UpdateLayeredWindow`, `DwmFlush` VSync, and single-instance focus helpers |
 | `Compat.cs` | Small `MathF` / `Clamp` helpers for `.NET Framework 4.8` |
 | `website/` | Static landing page for Fleck |
 

@@ -4,16 +4,107 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f5faff" />
-  <title>Fleck</title>
-  <meta name="description" content="Click. Record. Drop. Minimal system sound recorder for Windows." />
-  <meta property="og:title" content="Fleck it! — Click. Record. Drop." />
-  <meta property="og:description" content="Minimal system sound recorder for Windows." />
+  <title>Fleck — Free System Audio Recorder &amp; Sound Capturer for Windows</title>
+  <meta name="description" content="Fleck is a free, open-source 2 MB Windows system audio recorder, system sound recorder, and desktop audio capturer. Capture lossless WASAPI loopback WAV audio in one click and drag-and-drop anywhere." />
+  <meta name="keywords" content="Fleck, system audio recorder, system sound recorder, audio capturer, sound capturer, desktop audio recorder, Windows audio capturer, internal audio recorder Windows 10, internal audio recorder Windows 11, WASAPI loopback recorder, free WAV recorder, audio sampler, open source audio recorder" />
+  <meta name="author" content="Ege" />
+  <meta name="application-name" content="Fleck" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+  <!-- Open Graph / Discord / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fleck" />
+  <meta property="og:title" content="Fleck it! — Free System Audio Recorder &amp; Sound Capturer for Windows" />
+  <meta property="og:description" content="Click. Record. Drop. Ultra-minimal 2 MB open-source Windows system sound recorder &amp; desktop audio capturer. Lossless WAV, zero install." />
   <meta property="og:image" content="assets/fleck.png" />
+  <meta property="og:image:alt" content="Fleck crystal snowflake — Windows system audio recorder" />
+
+  <!-- X / Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fleck — Free System Audio Recorder &amp; Sound Capturer (2 MB)" />
+  <meta name="twitter:description" content="Click. Record. Drop. Minimal floating Windows system sound recorder &amp; WASAPI loopback audio capturer. Free &amp; open source." />
+  <meta name="twitter:image" content="assets/fleck.png" />
+
   <link rel="icon" type="image/x-icon" href="assets/fleck.ico" />
+  <link rel="apple-touch-icon" href="assets/fleck.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400&family=Inter:wght@200;300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data (SoftwareApplication + FAQPage) for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Fleck",
+        "alternateName": [
+          "Fleck System Audio Recorder",
+          "Fleck System Sound Recorder",
+          "Fleck Audio Capturer"
+        ],
+        "description": "Free, open-source 2 MB floating system audio recorder, system sound recorder, and desktop audio capturer for Windows 10 and Windows 11. Captures lossless WASAPI loopback WAV audio in one click with instant drag-and-drop.",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "AudioRecorder",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "1.0.0",
+        "fileSize": "2MB",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/egeg-en/fleck",
+        "downloadUrl": "https://github.com/egeg-en/fleck/releases/latest",
+        "featureList": [
+          "One-click Windows system audio recorder and desktop sound capturer",
+          "Lossless WASAPI loopback WAV capture without virtual audio drivers",
+          "Instant drag-and-drop file card into FL Studio, Ableton, Premiere, and Discord",
+          "Single portable 2 MB executable with zero installation required",
+          "100% offline and open-source with zero telemetry"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Ege",
+          "url": "https://github.com/egeg-en"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Fleck System Audio Recorder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fleck is a free, open-source 2 MB Windows system sound recorder and desktop audio capturer. Click the floating crystal snowflake to capture lossless WASAPI loopback audio, click again to stop, and drag the WAV file straight into FL Studio, Ableton, Premiere, or Discord."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Fleck require virtual audio drivers or installation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Fleck is a single portable 2 MB executable built on .NET Framework 4.8 (already included in Windows 10 and 11) and uses native Windows WASAPI loopback audio capture with no extra drivers needed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Fleck safe and open source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Fleck is 100% offline, makes zero network requests, uses no screen capture APIs, and its full C# source code and GitHub Actions release builds are publicly verifiable on GitHub."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Visibly breathing light-blue <-> emerald sky canvas with steady bright white halo behind logo -->
@@ -36,22 +127,27 @@
       <!-- Bigger, higher, minimal & rich "Fleck it!" -->
       <div class="title-stack" aria-label="Fleck it!">
         <h1 class="brand-title title-blue">Fleck it!</h1>
-        <h1 class="brand-title title-green" id="title-green" aria-hidden="true">Fleck it!</h1>
+        <p class="brand-title title-green" id="title-green" aria-hidden="true">Fleck it!</p>
       </div>
+
+      <!-- Accessible semantic description for screen readers & search engines (visually hidden) -->
+      <p class="sr-only">
+        Fleck is a free, open-source 2 MB Windows system audio recorder, system sound recorder, and desktop audio capturer. Capture internal PC audio via WASAPI loopback WAV in one click and drag-and-drop recordings directly into FL Studio, Ableton, Premiere, or Discord.
+      </p>
 
       <!-- Interactive Stage: Logo centered -> glides left -> reveals ONLY Download & Buy me a coffee on the right -->
       <div class="reveal-row" id="reveal-row">
-        <div class="fleck-actor" id="fleck-actor" role="button" tabindex="0" aria-label="Click Fleck to toggle recording">
+        <div class="fleck-actor" id="fleck-actor" role="button" tabindex="0" aria-label="Click Fleck system audio recorder logo to show download">
           <div class="fleck-glow"></div>
           <div class="fleck-sprite-wrap">
-            <img src="assets/fleck.png" alt="Fleck" class="fleck-img fleck-blue" id="fleck-blue" draggable="false" />
-            <img src="assets/fleck_rec.png" alt="Fleck recording" class="fleck-img fleck-green" id="fleck-green" draggable="false" />
+            <img src="assets/fleck.png" alt="Fleck — Free Windows System Audio Recorder and Sound Capturer" class="fleck-img fleck-blue" id="fleck-blue" draggable="false" />
+            <img src="assets/fleck_rec.png" alt="" aria-hidden="true" class="fleck-img fleck-green" id="fleck-green" draggable="false" />
           </div>
         </div>
 
         <div class="action-panel" id="action-panel" aria-hidden="true">
           <div class="action-buttons">
-            <a href="downloads/Fleck.zip" download="Fleck.zip" class="btn-download" id="btn-download">
+            <a href="downloads/Fleck.zip" download="Fleck.zip" class="btn-download" id="btn-download" aria-label="Download Fleck System Audio Recorder for Windows">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
@@ -60,7 +156,7 @@
               <span data-i18n="cta_download">Download (Win)</span>
             </a>
 
-            <a href="#coffee" class="btn-coffee" id="btn-coffee">
+            <a href="#coffee" class="btn-coffee" id="btn-coffee" aria-label="Support Fleck with Buy me a coffee">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
                 <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
