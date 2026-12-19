@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Fleck</RootNamespace>
+    <AssemblyName>Fleck</AssemblyName>
+    <ApplicationIcon>fleck.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>Fleck - System Sound Recorder</Product>
+    <AssemblyTitle>Fleck - System Sound Recorder</AssemblyTitle>
+    <Description>Fleck - System Sound Recorder</Description>
+    <Authors>Ege</Authors>
+    <Version>1.0.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="fleck.png" LogicalName="Fleck.fleck.png" />
+    <EmbeddedResource Include="fleck_rec.png" LogicalName="Fleck.fleck_rec.png" />
+    <EmbeddedResource Include="fleck.ico" LogicalName="Fleck.fleck.ico" />
+  </ItemGroup>
+
+  <!-- NAudio.Core.dll ve NAudio.Wasapi.dll'i doğrudan tek Fleck.exe içine göm (harici DLL gerekmez!) -->
+  <Target Name="EmbedManagedDependencies" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <EmbeddedResource Include="@(ReferenceCopyLocalPaths)" Condition="'%(Extension)' == '.dll'">
+        <LogicalName>Fleck.Libs.%(Filename)%(Extension)</LogicalName>
+      </EmbeddedResource>
+    </ItemGroup>
+  </Target>
+
+</Project>

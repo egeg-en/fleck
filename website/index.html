@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5faff" />
+  <title>Fleck</title>
+  <meta name="description" content="Click. Record. Drop. Minimal system sound recorder for Windows." />
+  <meta property="og:title" content="Fleck it! — Click. Record. Drop." />
+  <meta property="og:description" content="Minimal system sound recorder for Windows." />
+  <meta property="og:image" content="assets/fleck.png" />
+  <link rel="icon" type="image/x-icon" href="assets/fleck.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400&family=Inter:wght@200;300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Visibly breathing light-blue <-> emerald sky canvas with steady bright white halo behind logo -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Gentle light-blue falling double musical notes behind everything -->
+  <canvas id="notes-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fullscreen emerald screen-edge aura when recording -->
+  <canvas id="aura-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal corner language switch -->
+  <header class="topbar">
+    <button id="lang-toggle" class="lang-pill" type="button" aria-label="Switch language">TR</button>
+  </header>
+
+  <!-- SINGLE-SCREEN ULTRA-MINIMAL STAGE -->
+  <main class="viewport">
+    <div class="scene" id="scene">
+      <!-- Bigger, higher, minimal & rich "Fleck it!" -->
+      <div class="title-stack" aria-label="Fleck it!">
+        <h1 class="brand-title title-blue">Fleck it!</h1>
+        <h1 class="brand-title title-green" id="title-green" aria-hidden="true">Fleck it!</h1>
+      </div>
+
+      <!-- Interactive Stage: Logo centered -> glides left -> reveals ONLY Download & Buy me a coffee on the right -->
+      <div class="reveal-row" id="reveal-row">
+        <div class="fleck-actor" id="fleck-actor" role="button" tabindex="0" aria-label="Click Fleck to toggle recording">
+          <div class="fleck-glow"></div>
+          <div class="fleck-sprite-wrap">
+            <img src="assets/fleck.png" alt="Fleck" class="fleck-img fleck-blue" id="fleck-blue" draggable="false" />
+            <img src="assets/fleck_rec.png" alt="Fleck recording" class="fleck-img fleck-green" id="fleck-green" draggable="false" />
+          </div>
+        </div>
+
+        <div class="action-panel" id="action-panel" aria-hidden="true">
+          <div class="action-buttons">
+            <a href="downloads/Fleck.zip" download="Fleck.zip" class="btn-download" id="btn-download">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span data-i18n="cta_download">Download (Win)</span>
+            </a>
+
+            <a href="#coffee" class="btn-coffee" id="btn-coffee">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                <line x1="6" y1="2" x2="6" y2="4"/>
+                <line x1="10" y1="2" x2="10" y2="4"/>
+                <line x1="14" y1="2" x2="14" y2="4"/>
+              </svg>
+              <span data-i18n="cta_coffee">Buy me a coffee</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiet tagline sitting cleanly ~2 fingers directly below the logo -->
+      <p class="tagline" data-i18n="headline">Click. Record. Drop.</p>
+    </div>
+
+    <footer class="whisper-footer" data-i18n="meta_line">
+      Windows 10 &amp; 11 · 2 MB · Free · <a href="downloads/Fleck.exe" download="Fleck.exe">Direct .exe</a> · <a href="https://github.com/egeg-en/fleck" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · First launch: More info → Run anyway
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

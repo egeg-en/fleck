@@ -1,0 +1,540 @@
+:root {
+  --ink: #072244;
+  --ink-whisper: rgba(6, 38, 82, 0.34);
+  --ink-whisper-hover: rgba(6, 38, 82, 0.72);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  position: relative;
+  background: #f5faff;
+}
+
+/* Interactive breathing liquid-light sky canvas (zero CSS blur seam!) */
+#sky-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#notes-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#aura-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Ultra-quiet corner toggle */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) clamp(18px, 5vw, 48px) 12px;
+  pointer-events: none;
+}
+
+.topbar > * {
+  pointer-events: auto;
+}
+
+.lang-pill {
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: rgba(7, 46, 98, 0.70);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: all 0.2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang-pill:hover {
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--ink);
+  }
+}
+
+/* Main centered single-screen composition */
+.viewport {
+  position: relative;
+  z-index: 5;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-22px);
+}
+
+/* Commandingly large, higher, minimal & rich "Fleck it!" with generous headroom */
+.title-stack {
+  position: relative;
+  margin-bottom: clamp(54px, 8.8vh, 92px);
+  user-select: none;
+  pointer-events: none;
+  transition: transform 1.25s cubic-bezier(0.37, 0, 0.28, 1);
+}
+
+.brand-title {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  font-size: clamp(3.8rem, min(11.8vw, 13.8vh), 8.2rem);
+  letter-spacing: -0.042em;
+  line-height: 0.96;
+  white-space: nowrap;
+  padding: 0 12px 6px;
+}
+
+.title-blue {
+  background: linear-gradient(166deg, #1E73C4 0%, #3792D6 45%, #5CB4DF 78%, #86CDE9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8));
+}
+
+.title-green {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(166deg, #2B9B64 0%, #3AC478 46%, #56DF8B 80%, #86EEAE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8));
+}
+
+/* Reveal row */
+.reveal-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* BIG Iconic Floating Fleck (razor-sharp native Retina quality — no nested layer blur!) */
+.fleck-actor {
+  position: relative;
+  width: clamp(210px, 30vh, 268px);
+  height: clamp(210px, 30vh, 268px);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+  transform: translateX(0);
+  transition: transform 1.25s cubic-bezier(0.37, 0, 0.28, 1);
+  z-index: 4;
+}
+
+.reveal-row.revealed .fleck-actor {
+  transform: translateX(-146px);
+}
+
+.fleck-glow {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(22, 128, 240, 0.22), transparent 70%);
+  filter: blur(28px);
+  transform: translateY(14px);
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+
+.fleck-sprite-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.32s cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fleck-actor:hover .fleck-glow {
+    transform: translateY(18px) scale(1.06);
+  }
+  .fleck-actor:hover .fleck-sprite-wrap {
+    transform: translateY(-7px);
+  }
+}
+
+.fleck-actor:active .fleck-sprite-wrap {
+  transform: scale(0.96);
+}
+
+.fleck-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+  filter: drop-shadow(0 16px 26px rgba(10, 62, 134, 0.16));
+}
+
+.fleck-green {
+  opacity: 0;
+}
+
+/* Right-side reveal panel */
+.action-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(6px, -50%) scale(0.95);
+  transition:
+    opacity 0.50s ease,
+    transform 1.0s cubic-bezier(0.37, 0, 0.28, 1);
+  z-index: 3;
+}
+
+.reveal-row.panel-open .action-panel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(40px, -50%) scale(1);
+  transition:
+    opacity 0.95s ease 0.28s,
+    transform 1.25s cubic-bezier(0.37, 0, 0.28, 1) 0.12s;
+}
+
+.tagline {
+  margin-top: clamp(54px, 8.8vh, 92px);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 200;
+  font-size: clamp(1.06rem, 1.5vw, 1.22rem);
+  letter-spacing: 0.06em;
+  color: #82C4E6;
+  text-shadow: none;
+  text-align: center;
+  user-select: none;
+  transition: transform 1.25s cubic-bezier(0.37, 0, 0.28, 1);
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+}
+
+.btn-download,
+.btn-coffee {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.94rem;
+  letter-spacing: -0.01em;
+  padding: 13px 22px;
+  border-radius: 999px;
+  width: 100%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s, background 0.22s;
+}
+
+.btn-download {
+  color: #ffffff;
+  background: linear-gradient(180deg, #4BA8E0 0%, #2279C4 100%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 14px 30px rgba(34, 121, 196, 0.24),
+    0 2px 6px rgba(26, 105, 184, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52);
+}
+
+/* Apple Liquid Glass "Buy me a coffee" pill */
+.btn-coffee {
+  color: #093568;
+  font-weight: 600;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.68) 0%, rgba(226, 245, 255, 0.38) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    0 10px 24px rgba(10, 68, 138, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 18px 38px rgba(34, 121, 196, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  }
+  .btn-coffee:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(235, 248, 255, 0.56) 100%);
+    box-shadow:
+      0 14px 30px rgba(10, 68, 138, 0.14),
+      inset 0 1px 0 #ffffff;
+  }
+}
+
+.btn-download:active,
+.btn-coffee:active {
+  transform: scale(0.97);
+}
+
+/* Whisper-faint, ultra-tiny bottom metadata line */
+.whisper-footer {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  font-size: 0.70rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--ink-whisper);
+  transition: color 0.3s ease;
+}
+
+.whisper-footer:hover {
+  color: var(--ink-whisper-hover);
+}
+
+.whisper-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: currentColor;
+}
+
+/* Subtle Liquid Glass Toast */
+.toast {
+  position: fixed;
+  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 10px 28px rgba(14, 78, 152, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 60;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===================== MOBILE PORTRAIT (ZERO LAYOUT SHIFT, PURE GPU TRANSFORMS!) ===================== */
+@media (max-width: 680px) {
+  .viewport {
+    padding: 16px 20px;
+  }
+
+  .scene {
+    transform: translateY(-14px);
+    width: 100%;
+  }
+
+  .title-stack {
+    margin-bottom: clamp(28px, 5.2dvh, 48px);
+  }
+
+  .brand-title {
+    font-size: clamp(3.3rem, 15.2vw, 4.7rem);
+    letter-spacing: -0.04em;
+    padding: 0 8px 4px;
+  }
+
+  .fleck-actor {
+    width: clamp(164px, min(46vw, 25.5dvh), 216px);
+    height: clamp(164px, min(46vw, 25.5dvh), 216px);
+  }
+
+  .tagline {
+    margin-top: clamp(28px, 5.2dvh, 48px);
+    font-size: clamp(0.96rem, 4.1vw, 1.08rem);
+    letter-spacing: 0.055em;
+  }
+
+  /* Pure GPU vertical choreography on tap — ZERO layout jump, 100% synced with 1.20s return! */
+  .scene.revealed .title-stack {
+    transform: translateY(-44px);
+  }
+
+  .reveal-row.revealed .fleck-actor {
+    transform: translateY(-44px);
+  }
+
+  .scene.revealed .tagline {
+    transform: translateY(82px);
+  }
+
+  .action-panel {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: min(252px, calc(100vw - 48px));
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -36px) scale(0.94);
+    transition:
+      opacity 0.45s ease,
+      transform 0.9s cubic-bezier(0.37, 0, 0.28, 1);
+  }
+
+  .reveal-row.panel-open .action-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -22px) scale(1);
+    transition:
+      opacity 0.85s ease 0.22s,
+      transform 1.15s cubic-bezier(0.37, 0, 0.28, 1) 0.08s;
+  }
+
+  .action-buttons {
+    gap: 10px;
+  }
+
+  .btn-download,
+  .btn-coffee {
+    padding: 12px 20px;
+    font-size: 0.92rem;
+  }
+
+  .whisper-footer {
+    font-size: 0.64rem;
+    line-height: 1.55;
+    left: 14px;
+    right: 14px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Extra-short mobile screens (e.g. 375x667 iPhone SE) */
+@media (max-width: 680px) and (max-height: 700px) {
+  .title-stack {
+    margin-bottom: 24px;
+  }
+  .tagline {
+    margin-top: 24px;
+  }
+  .scene.revealed .title-stack,
+  .reveal-row.revealed .fleck-actor {
+    transform: translateY(-38px);
+  }
+  .reveal-row.panel-open .action-panel {
+    transform: translate(-50%, -18px) scale(1);
+  }
+  .scene.revealed .tagline {
+    transform: translateY(84px);
+  }
+}
+
+/* Landscape mobile phones (wide & short, e.g. 844x390) */
+@media (max-height: 520px) and (min-width: 520px) {
+  .scene {
+    transform: translateY(-10px);
+  }
+  .title-stack {
+    margin-bottom: 14px;
+  }
+  .brand-title {
+    font-size: clamp(2.4rem, 11dvh, 3.4rem);
+  }
+  .fleck-actor {
+    width: clamp(132px, 38dvh, 168px);
+    height: clamp(132px, 38dvh, 168px);
+  }
+  .reveal-row.revealed .fleck-actor {
+    transform: translateX(-122px);
+  }
+  .reveal-row.panel-open .action-panel {
+    transform: translate(22px, -50%) scale(1);
+  }
+  .action-panel {
+    width: 215px;
+  }
+  .btn-download,
+  .btn-coffee {
+    padding: 10px 18px;
+    font-size: 0.86rem;
+  }
+  .tagline {
+    margin-top: 14px;
+    font-size: 0.9rem;
+  }
+  .whisper-footer {
+    bottom: 8px;
+    font-size: 0.62rem;
+  }
+}
