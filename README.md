@@ -21,20 +21,28 @@
 <p align="center">
   <a href="https://egeg-en.github.io/fleck/"><strong>🌐 Official Website</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/egeg-en/fleck/releases/latest"><strong>⬇ Download Latest Release (Windows 10 &amp; 11)</strong></a>
+  <a href="https://github.com/egeg-en/fleck/releases/latest"><strong>⬇ Download (Windows 10 &amp; 11)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://r0bast.itch.io/fleck"><strong>🎮 itch.io</strong></a>
   &nbsp;·&nbsp;
   <a href="https://buymeacoffee.com/r0bast"><strong>☕ Buy me a coffee</strong></a>
   &nbsp;·&nbsp;
   <a href="#privacy--security">Privacy &amp; Security</a>
 </p>
 
+<p align="center">
+  <a href="https://egeg-en.github.io/fleck/">
+    <img src="assets/fleck-demo.gif" alt="Fleck Demo — Click to record lossless Windows system audio and drop WAV straight into your DAW timeline" width="760" />
+  </a>
+</p>
+
 ---
 
 ## What is Fleck?
 
-**Fleck** is a tiny, portable, open-source **Windows system audio recorder** and **internal sound capturer** designed for instant sampling — no Audacity windows, no OBS setup, no virtual audio cables, and no installer.
+**Fleck** is a tiny, open-source **Windows system audio recorder** and **internal sound capturer** designed for instant sampling — no Audacity windows, no OBS setup, no virtual audio cables, and zero bloat.
 
-Just double-click `Fleck.exe` and a translucent floating crystal snowflake appears on your desktop:
+Run `FleckSetup.exe` (or open the portable `Fleck.exe`) and a translucent floating crystal snowflake appears on your desktop:
 
 - **Click** Fleck → starts capturing lossless **Windows system audio** (native WASAPI loopback `.wav`).
 - **Click again** → stops cleanly and drops a translucent Liquid Glass file card right underneath.
