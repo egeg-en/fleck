@@ -8,14 +8,14 @@
       headline: "Click. Record. Drop.",
       cta_download: "Download (Win)",
       cta_coffee: "Buy me a coffee",
-      meta_line: 'Windows 10 &amp; 11 · 1.4 MB · Free · <a href="https://github.com/egeg-en/fleck/releases/latest/download/Fleck.exe">Direct .exe</a> · <a href="https://github.com/egeg-en/fleck" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · First launch: More info → Run anyway',
+      meta_line: 'Windows 10 &amp; 11 · Free · <a href="https://github.com/egeg-en/fleck/releases/latest/download/Fleck.zip">Portable</a> · <a href="https://github.com/egeg-en/fleck" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a> · First launch: More info → Run anyway',
       coffee_soon: "Buy me a coffee link coming soon ☕"
     },
     tr: {
       headline: "Tıkla. Kaydet. Bırak.",
       cta_download: "İndir (Win)",
       cta_coffee: "Bir kahve ısmarla",
-      meta_line: 'Windows 10 &amp; 11 · 1.4 MB · Ücretsiz · <a href="https://github.com/egeg-en/fleck/releases/latest/download/Fleck.exe">Direkt .exe</a> · <a href="https://github.com/egeg-en/fleck" target="_blank" rel="noopener noreferrer">Açık Kaynak (GitHub)</a> · İlk açılış: Ek bilgi → Yine de çalıştır',
+      meta_line: 'Windows 10 &amp; 11 · Ücretsiz · <a href="https://github.com/egeg-en/fleck/releases/latest/download/Fleck.zip">Taşınabilir</a> · <a href="https://github.com/egeg-en/fleck" target="_blank" rel="noopener noreferrer">Açık Kaynak (GitHub)</a> · İlk açılış: Ek bilgi → Yine de çalıştır',
       coffee_soon: "Kahve linki çok yakında eklenecek ☕"
     }
   };

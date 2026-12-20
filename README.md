@@ -43,7 +43,7 @@ Just double-click `Fleck.exe` and a translucent floating crystal snowflake appea
 ## Key Features
 
 - **True System Sound Capturer (WASAPI Loopback):** Records any internal PC sound playing on your speakers or headphones (browser, YouTube, Spotify, games, DAWs) with zero virtual audio drivers.
-- **Single Portable 1.44 MB `.exe` (0.61 MB `.zip`, Zero Dependencies):** Targets `.NET Framework 4.8` (pre-installed on Windows 10 1903+ and Windows 11) using pure native Windows Core Audio COM — zero third-party DLLs, zero embedded payloads, zero installer.
+- **Clean 2-Second Windows Setup (No Admin Needed):** Run `FleckSetup.exe` to install cleanly into your Start Menu & Desktop as **Fleck** (or grab the portable `.zip`). Targets `.NET Framework 4.8` (pre-installed on Windows 10 1903+ and Windows 11) with pure native Windows Core Audio COM — zero third-party DLLs, zero embedded payloads.
 - **Instant Drag-and-Drop Workflow:** Grab short samples, vocals, or sound effects in seconds without hunting through file dialogs.
 - **Smooth High-Refresh UI:** Adaptive VSync animation (60Hz–240Hz), gentle blue ↔ emerald screen-edge recording aura, `Always on top` toggle (remembered automatically), and single-instance protection.
 - **100% Free & Open Source (MIT):** Lightweight native C# — no Electron, no ads, no accounts.
@@ -60,7 +60,7 @@ Fleck is completely open-source so anyone can inspect every line before running 
 
 - **Zero network requests** — 100% offline; no analytics, telemetry, tracking, or background updates.
 - **Zero screen capture / keylogging / dynamic loader APIs** — captures system playback audio via native Windows WASAPI loopback only while you actively record; zero embedded DLLs or `Assembly.Load`.
-- **Local files only** — recordings are saved in a `recordings/` folder next to `Fleck.exe`, and your `Always on top` setting is saved in `%LOCALAPPDATA%\Fleck\settings.json`.
+- **Local files only** — recordings are saved permanently in `Documents\Fleck Recordings`, and your `Always on top` setting is saved in `%LOCALAPPDATA%\Fleck\settings.json`.
 - **Transparent Cloud Builds & Verified Clean:** Official releases are compiled directly from this public source code via [GitHub Actions](.github/workflows/build.yml) with `SHA256SUMS.txt` — [VirusTotal v1.0.2 report: **0 / 66 security vendors flagged**](https://www.virustotal.com/gui/file/770669e6289564e22f16cc55a10851ff32d32d02b13070987b53bd24ec8010dd).
 
 ### Why does Windows SmartScreen show a warning on first launch?
@@ -92,7 +92,7 @@ Yes. Fleck uses Windows' built-in WASAPI loopback API, so it works out of the bo
 Yes. It targets `.NET Framework 4.8`, which ships built into Windows 10 (1903+) and all versions of Windows 11.
 
 **Where are recorded WAV files saved?**  
-Every capture is saved as a timestamped lossless `.wav` inside a `recordings/` folder next to `Fleck.exe` (and you can drag the latest clip directly from the floating Liquid Glass file card).
+Every capture is saved permanently as a timestamped lossless `.wav` inside `Documents\Fleck Recordings` (and you can drag the latest clip directly from the floating Liquid Glass file card or right-click Fleck → **Open recordings folder**).
 
 ## Project Structure
 

@@ -21,16 +21,25 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Build Release (net48)
+      - name: Build Release (net48 x64)
         run: dotnet build Fleck.csproj -c Release
 
-      - name: Package Fleck.zip & SHA256
+      - name: Build Windows Installer (FleckSetup.exe)
         shell: pwsh
         run: |
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
           New-Item -ItemType Directory -Force -Path dist | Out-Null
+          & $iscc "/Odist" installer\FleckSetup.iss
+
+      - name: Package Portable Zip & SHA256
+        shell: pwsh
+        run: |
           Copy-Item bin\Release\net48\Fleck.exe dist\Fleck.exe -Force
-          Compress-Archive -Path dist\Fleck.exe -DestinationPath dist\Fleck.zip -CompressionLevel Optimal
-          Get-FileHash dist\Fleck.exe, dist\Fleck.zip -Algorithm SHA256 |
+          Compress-Archive -Path dist\Fleck.exe -DestinationPath dist\Fleck.zip -CompressionLevel Optimal -Force
+          Get-FileHash dist\FleckSetup.exe, dist\Fleck.exe, dist\Fleck.zip -Algorithm SHA256 |
             ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
             Set-Content dist\SHA256SUMS.txt
 
@@ -39,6 +48,7 @@ jobs:
         with:
           name: Fleck-Windows
           path: |
+            dist/FleckSetup.exe
             dist/Fleck.exe
             dist/Fleck.zip
             dist/SHA256SUMS.txt
@@ -48,6 +58,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
+            dist/FleckSetup.exe
             dist/Fleck.exe
             dist/Fleck.zip
             dist/SHA256SUMS.txt

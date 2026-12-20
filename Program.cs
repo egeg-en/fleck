@@ -30,7 +30,9 @@ static class Program
     {
         try
         {
-            File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "crash.log"),
+            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Fleck");
+            Directory.CreateDirectory(dir);
+            File.AppendAllText(Path.Combine(dir, "crash.log"),
                 $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {ex}\r\n\r\n");
         }
         catch { }

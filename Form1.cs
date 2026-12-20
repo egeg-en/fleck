@@ -16,7 +16,7 @@ namespace Fleck;
 /// </summary>
 public partial class Form1 : Form
 {
-    private const string AppTitle = "Fleck - System Sound Recorder";
+    private const string AppTitle = "Fleck";
 
     // --- Kayıt ---
     private readonly object recordLock = new();
@@ -1638,7 +1638,7 @@ public partial class Form1 : Form
         var folder = new ToolStripMenuItem("Open recordings folder");
         folder.Click += (s, e) =>
         {
-            string dir = Path.Combine(AppContext.BaseDirectory, "recordings");
+            string dir = GetRecordingsFolder();
             Directory.CreateDirectory(dir);
             Process.Start("explorer.exe", $"\"{dir}\"");
         };
@@ -1753,11 +1753,19 @@ public partial class Form1 : Form
         else StopRecording();
     }
 
+    private static string GetRecordingsFolder()
+    {
+        string docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+        if (!string.IsNullOrWhiteSpace(docs))
+            return Path.Combine(docs, "Fleck Recordings");
+        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Fleck", "recordings");
+    }
+
     private void StartRecording()
     {
         if (isRecording || recorder != null) return;
 
-        string recFolder = Path.Combine(AppContext.BaseDirectory, "recordings");
+        string recFolder = GetRecordingsFolder();
         Directory.CreateDirectory(recFolder);
         string path = Path.Combine(recFolder, $"record_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.wav");
 

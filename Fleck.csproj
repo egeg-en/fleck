@@ -12,15 +12,15 @@
     <AssemblyName>Fleck</AssemblyName>
     <ApplicationIcon>fleck.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Product>Fleck - System Sound Recorder</Product>
-    <AssemblyTitle>Fleck - System Sound Recorder</AssemblyTitle>
+    <Product>Fleck</Product>
+    <AssemblyTitle>Fleck</AssemblyTitle>
     <Description>Ultra-minimal floating system audio recorder and sound capturer for Windows.</Description>
     <Company>Fleck</Company>
     <Authors>Ege</Authors>
     <Copyright>Copyright (c) 2026 Ege</Copyright>
-    <Version>1.0.2</Version>
-    <FileVersion>1.0.2.0</FileVersion>
-    <AssemblyVersion>1.0.2.0</AssemblyVersion>
+    <Version>1.0.3</Version>
+    <FileVersion>1.0.3.0</FileVersion>
+    <AssemblyVersion>1.0.3.0</AssemblyVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <SignAssembly>true</SignAssembly>
     <AssemblyOriginatorKeyFile>Fleck.snk</AssemblyOriginatorKeyFile>
