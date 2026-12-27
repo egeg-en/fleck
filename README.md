@@ -10,8 +10,11 @@
 </p>
 
 <p align="center">
+  <a href="https://www.virustotal.com/gui/file/a4670326aac66661acbaf9e43447df23a9c61253ad14ac89273b552721653532">
+    <img src="https://img.shields.io/badge/Setup%20VirusTotal-0%2F63%20Clean-22c55e?style=flat-square" alt="FleckSetup.msi VirusTotal 0/63 Clean" />
+  </a>
   <a href="https://www.virustotal.com/gui/file/e40b1c7a8deda5fd89be03a6c609e753ab57f7b477d244e1efb116774764cb6f">
-    <img src="https://img.shields.io/badge/VirusTotal-0%2F69%20Clean-22c55e?style=flat-square" alt="VirusTotal 0/69 Clean" />
+    <img src="https://img.shields.io/badge/App%20VirusTotal-0%2F69%20Clean-22c55e?style=flat-square" alt="Fleck.exe VirusTotal 0/69 Clean" />
   </a>
   <img src="https://img.shields.io/badge/Windows-10%20%26%2011%20(x64)-0078D6?style=flat-square" alt="Windows 10 and 11 x64" />
   <img src="https://img.shields.io/badge/Setup-FleckSetup.msi%20(1.58%20MB)-38bdf8?style=flat-square" alt="FleckSetup.msi 1.58 MB" />
@@ -69,7 +72,7 @@ Fleck is completely open-source so anyone can inspect every line before running 
 - **Zero network requests** — 100% offline; no analytics, telemetry, tracking, or background updates.
 - **Zero screen capture / keylogging / dynamic loader APIs** — captures system playback audio via native Windows WASAPI loopback only while you actively record; zero embedded DLLs or `Assembly.Load`.
 - **Local files only** — recordings are saved permanently in `Documents\Fleck Recordings`, and your `Always on top` setting is saved in `%LOCALAPPDATA%\Fleck\settings.json`.
-- **Transparent Cloud Builds & Verified Clean:** Official releases are compiled directly from this public source code via [GitHub Actions](.github/workflows/build.yml) with `SHA256SUMS.txt` — [VirusTotal v1.0.3 `Fleck.exe` report: **0 / 69 security vendors flagged**](https://www.virustotal.com/gui/file/e40b1c7a8deda5fd89be03a6c609e753ab57f7b477d244e1efb116774764cb6f).
+- **Transparent Cloud Builds & Verified Clean:** Official releases are compiled directly from this public source code via [GitHub Actions](.github/workflows/build.yml) with `SHA256SUMS.txt` — [VirusTotal v1.0.4 `FleckSetup.msi`: **0 / 63 Clean**](https://www.virustotal.com/gui/file/a4670326aac66661acbaf9e43447df23a9c61253ad14ac89273b552721653532) & [`Fleck.exe`: **0 / 69 Clean**](https://www.virustotal.com/gui/file/e40b1c7a8deda5fd89be03a6c609e753ab57f7b477d244e1efb116774764cb6f).
 
 ### Why does Windows SmartScreen show a warning on first launch?
 
