@@ -18,9 +18,9 @@
     <Company>Fleck</Company>
     <Authors>Ege</Authors>
     <Copyright>Copyright (c) 2026 Ege</Copyright>
-    <Version>1.0.3</Version>
-    <FileVersion>1.0.3.0</FileVersion>
-    <AssemblyVersion>1.0.3.0</AssemblyVersion>
+    <Version>1.0.4</Version>
+    <FileVersion>1.0.4.0</FileVersion>
+    <AssemblyVersion>1.0.4.0</AssemblyVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <SignAssembly>true</SignAssembly>
     <AssemblyOriginatorKeyFile>Fleck.snk</AssemblyOriginatorKeyFile>

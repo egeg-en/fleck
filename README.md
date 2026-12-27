@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/VirusTotal-0%2F69%20Clean-22c55e?style=flat-square" alt="VirusTotal 0/69 Clean" />
   </a>
   <img src="https://img.shields.io/badge/Windows-10%20%26%2011%20(x64)-0078D6?style=flat-square" alt="Windows 10 and 11 x64" />
-  <img src="https://img.shields.io/badge/Setup-FleckSetup.exe%20(2.5%20MB)-38bdf8?style=flat-square" alt="FleckSetup.exe 2.5 MB" />
+  <img src="https://img.shields.io/badge/Setup-FleckSetup.msi%20(1.58%20MB)-38bdf8?style=flat-square" alt="FleckSetup.msi 1.58 MB" />
   <img src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" alt="MIT License" />
 </p>
 
@@ -42,7 +42,7 @@
 
 **Fleck** is a tiny, open-source **Windows system audio recorder** and **internal sound capturer** designed for instant sampling — no Audacity windows, no OBS setup, no virtual audio cables, and zero bloat.
 
-Run `FleckSetup.exe` (or open the portable `Fleck.exe`) and a translucent floating crystal snowflake appears on your desktop:
+Run `FleckSetup.msi` (or open the portable `Fleck.exe`) and a translucent floating crystal snowflake appears on your desktop:
 
 - **Click** Fleck → starts capturing lossless **Windows system audio** (native WASAPI loopback `.wav`).
 - **Click again** → stops cleanly and drops a translucent Liquid Glass file card right underneath.
@@ -51,7 +51,7 @@ Run `FleckSetup.exe` (or open the portable `Fleck.exe`) and a translucent floati
 ## Key Features
 
 - **True System Sound Capturer (WASAPI Loopback):** Records any internal PC sound playing on your speakers or headphones (browser, YouTube, Spotify, games, DAWs) with zero virtual audio drivers.
-- **Clean 2-Second Windows Setup (No Admin Needed):** Run `FleckSetup.exe` to install cleanly into your Start Menu & Desktop as **Fleck** (or grab the portable `.zip`). Targets `.NET Framework 4.8` (pre-installed on Windows 10 1903+ and Windows 11) with pure native Windows Core Audio COM — zero third-party DLLs, zero embedded payloads.
+- **Clean 2-Second Native Windows Setup (No Admin Needed):** Run `FleckSetup.msi` (pure native Microsoft Windows Installer — zero unsigned loader stubs, `0` VirusTotal detections) to install cleanly into your Start Menu & Desktop as **Fleck** and launch right away (or grab the portable `.zip`). Targets `.NET Framework 4.8` (pre-installed on Windows 10 1903+ and Windows 11) with pure native Windows Core Audio COM — zero third-party DLLs, zero embedded payloads.
 - **Instant Drag-and-Drop Workflow:** Grab short samples, vocals, or sound effects in seconds without hunting through file dialogs.
 - **Smooth High-Refresh UI:** Adaptive VSync animation (60Hz–240Hz), gentle blue ↔ emerald screen-edge recording aura, `Always on top` toggle (remembered automatically), and single-instance protection.
 - **100% Free & Open Source (MIT):** Lightweight native C# — no Electron, no ads, no accounts.

@@ -1,0 +1,69 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Fleck"
+           Manufacturer="Fleck"
+           Version="1.0.4.0"
+           UpgradeCode="8E9A3F21-4B6C-4C1D-9E2F-7F1EC4001003"
+           Scope="perUser"
+           InstallerVersion="500"
+           Compressed="yes">
+
+    <SummaryInformation Description="Fleck — Free System Audio Recorder for Windows"
+                        Manufacturer="Fleck" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Fleck is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="none" />
+
+    <Icon Id="FleckIcon" SourceFile="fleck.ico" />
+    <Property Id="ARPPRODUCTICON" Value="FleckIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://egeg-en.github.io/fleck/" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/egeg-en/fleck" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Fleck">
+          <Component Id="FleckExecutable" Guid="91D4C8A2-3E5B-4F10-8C6A-1A2B3C4D5E01">
+            <RegistryValue Root="HKCU" Key="Software\Fleck" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+            <File Id="FleckExe" Source="bin\Release\net48\Fleck.exe" Name="Fleck.exe" />
+            <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="91D4C8A2-3E5B-4F10-8C6A-1A2B3C4D5E02">
+        <RegistryValue Root="HKCU" Key="Software\Fleck" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+        <Shortcut Id="FleckStartShortcut"
+                  Name="Fleck"
+                  Description="Click. Record. Drop. — System Audio Recorder"
+                  Target="[INSTALLFOLDER]Fleck.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="FleckIcon" />
+      </Component>
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="91D4C8A2-3E5B-4F10-8C6A-1A2B3C4D5E03">
+        <RegistryValue Root="HKCU" Key="Software\Fleck" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+        <Shortcut Id="FleckDesktopShortcut"
+                  Name="Fleck"
+                  Description="Click. Record. Drop. — System Audio Recorder"
+                  Target="[INSTALLFOLDER]Fleck.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="FleckIcon" />
+      </Component>
+    </StandardDirectory>
+
+    <Feature Id="MainFeature" Title="Fleck" Level="1">
+      <ComponentRef Id="FleckExecutable" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <!-- Native built-in MSI Type 18 launch (zero DLLs): opens Fleck right after interactive install, skipped on silent /qn installs -->
+    <CustomAction Id="LaunchFleck" FileRef="FleckExe" ExeCommand="" Return="asyncNoWait" />
+    <InstallExecuteSequence>
+      <Custom Action="LaunchFleck" After="InstallFinalize" Condition="NOT Installed AND UILevel &gt;= 3" />
+    </InstallExecuteSequence>
+  </Package>
+</Wix>
